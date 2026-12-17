@@ -62,18 +62,6 @@ function onLoadBindSomeShortcuts() {
     alert('konami');
   });
 
-  Mousetrap.bind('g i t', () => {
-    window.open('/git');
-  });
-
-  Mousetrap.bind('h s l', () => {
-    window.open('/hsl');
-  });
-  
-  Mousetrap.bind('m e e t u p', () => {
-    window.open('/meetup');
-  });
-
   Mousetrap.bind('r e a c t', () => {
     window.open('https://www.meetup.com/phoenix-reactjs/');
   });
@@ -82,15 +70,32 @@ function onLoadBindSomeShortcuts() {
     window.open('https://booze.rs/');
   });
 
-  Mousetrap.bind('s l a c k', () => {
-    window.open('/slack');
-  });
-
-  Mousetrap.bind('d i s c o r d', () => {
+  mouseTermToPathFun('d i s c o r d', () => {
     window.open('https://discord.gg/yaNcXzV4tr');
   });
+  
+  mouseTermToPathFun('s l a c k');
+  mouseTermToPathFun('v i b e');
+  mouseTermToPathFun('g i t')
+  mouseTermToPathFun('h s l');
+  mouseTermToPathFun('m e e t u p');
 }
 
 function onErrorMouseTrapFailed() {
   console.error('Mouse did not get trapped');
+}
+
+function mouseTermToPathFun(term, defaultPathOrFunction) {
+  let fn;
+  
+  if (typeof defaultPathOrFunction === 'function') {
+    fn = defaultPathOrFunction;
+  }
+  else {
+    const path = '/' + term.replace(/\W/g, '');
+  
+    fn = () => window.open(path);
+  }
+  
+  Mousetrap.bind(term, fn);
 }
